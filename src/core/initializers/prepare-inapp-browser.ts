@@ -34,7 +34,7 @@ export default function(): void {
     CoreEvents.on(CoreEvents.IAB_LOAD_START, async (event) => {
         // URLs with a custom scheme can be prefixed with "http://" or "https://", we need to remove this.
         const protocol = CoreUrl.getUrlProtocol(event.url);
-        const url = event.url.replace(/^https?:\/\//, '');
+        const url = event.url.replace(/^https?:\/\//i, '');
         // Not CoreUrl.getUrlProtocol(url): with the prefix removed, "example.com:8443/path" would read as scheme
         // "example.com", and the site's own pages would open in the system browser.
         const urlScheme = CoreUrl.getExternalAppScheme(event.url);
