@@ -35,8 +35,10 @@ export default function(): void {
         // URLs with a custom scheme can be prefixed with "http://" or "https://", we need to remove this.
         const protocol = CoreUrl.getUrlProtocol(event.url);
         const url = event.url.replace(/^https?:\/\//, '');
-        const urlScheme = CoreUrl.getUrlProtocol(url);
-        const isExternalApp = urlScheme && !['file', 'cdvfile', 'data', 'about'].includes(urlScheme);
+        // Not CoreUrl.getUrlProtocol(url): with the prefix removed, "example.com:8443/path" would read as scheme
+        // "example.com", and the site's own pages would open in the system browser.
+        const urlScheme = CoreUrl.getExternalAppScheme(event.url);
+        const isExternalApp = !!urlScheme;
 
         if (CoreCustomURLSchemes.isCustomURL(url)) {
             // Close the browser if it's a valid SSO URL.

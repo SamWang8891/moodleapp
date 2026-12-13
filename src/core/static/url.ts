@@ -860,6 +860,23 @@ export class CoreUrl {
     }
 
     /**
+     * Get the scheme of the app a URL opened in the InAppBrowser belongs to, if it's not a web or local URL.
+     * Some platforms prefix a custom URL scheme with "http://" or "https://" (e.g. "https://moodlemobile://token=..."),
+     * so a scheme right after that prefix counts. A web URL with a port, credentials or an IPv6 host
+     * (e.g. "https://example.com:8443/login/index.php") belongs to no other app.
+     *
+     * @param url URL to treat.
+     * @returns Scheme, undefined for web and local URLs.
+     */
+    static getExternalAppScheme(url: string): string | undefined {
+        const scheme = url.match(/^https?:\/\/([a-z][a-z0-9+.-]*):\/\//i)?.[1] ?? CoreUrl.getUrlProtocol(url);
+
+        return scheme && !['http', 'https', 'file', 'cdvfile', 'data', 'about'].includes(scheme.toLowerCase())
+            ? scheme
+            : undefined;
+    }
+
+    /**
      * Get the protocol from a URL.
      * E.g. http://www.google.com returns 'http'.
      *
