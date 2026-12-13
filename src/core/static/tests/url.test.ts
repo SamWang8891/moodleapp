@@ -270,6 +270,8 @@ describe('CoreUrl', () => {
         expect(CoreUrl.getExternalAppScheme('http://192.168.1.10:8080/?redirect=0')).toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('https://user:pass@school.edu/')).toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('https://[fd00::1]:8443/login/index.php')).toBeUndefined();
+        expect(CoreUrl.getExternalAppScheme('https://school.edu/login/index.php?wantsurl=https://school.edu/my'))
+            .toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('school.edu/login/index.php')).toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('file:///storage/file.pdf')).toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('about:blank')).toBeUndefined();
@@ -279,6 +281,7 @@ describe('CoreUrl', () => {
         expect(CoreUrl.getExternalAppScheme('moodlemobile://token=abc')).toEqual('moodlemobile');
         expect(CoreUrl.getExternalAppScheme('https://moodlemobile://token=abc')).toEqual('moodlemobile');
         expect(CoreUrl.getExternalAppScheme('http://otherapp://token=abc')).toEqual('otherapp');
+        expect(CoreUrl.getExternalAppScheme('HTTPS://moodlemobile://token=abc')).toEqual('moodlemobile');
         expect(CoreUrl.getExternalAppScheme('mailto:someone@school.edu')).toEqual('mailto');
         expect(CoreUrl.getExternalAppScheme('tel:+886212345678')).toEqual('tel');
     });
