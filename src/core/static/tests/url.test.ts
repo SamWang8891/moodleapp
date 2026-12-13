@@ -273,6 +273,7 @@ describe('CoreUrl', () => {
         expect(CoreUrl.getExternalAppScheme('https://school.edu/login/index.php?wantsurl=https://school.edu/my'))
             .toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('https://school.edu/?next=moodlemobile://profile')).toBeUndefined();
+        expect(CoreUrl.getExternalAppScheme('https://school.edu/?next=https://moodlemobile://profile')).toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('https://localhost:8443')).toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('school.edu/login/index.php')).toBeUndefined();
         expect(CoreUrl.getExternalAppScheme('file:///storage/file.pdf')).toBeUndefined();
